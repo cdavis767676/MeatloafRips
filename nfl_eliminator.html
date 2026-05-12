@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>MeatloafRips</title>
+    <style>
+        /* Base Styles */
+        body { 
+            font-family: 'Segoe UI', Impact, sans-serif; 
+            text-align: center; 
+            background-color: #000000; /* Solid Black Background */
+            color: #ffffff;
+            margin: 0;
+            min-height: 100vh;
+        }
+
+        h1 { 
+            padding-top: 40px; 
+            font-size: 3.5rem; 
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #D50A0A; /* NFL Red */
+            text-shadow: 0 0 15px rgba(213, 10, 10, 0.6);
+        }
+
+        .grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); 
+            gap: 30px; 
+            padding: 40px; 
+        }
+
+        /* Transparent Team Cards */
+        .team-card {
+            background: transparent; /* Makes card background invisible */
+            border: 1px solid rgba(255, 255, 255, 0.1); /* Subtle outline */
+            border-radius: 15px;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .team-card img {
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+            filter: drop-shadow(0 0 8px rgba(255,255,255,0.2)); /* Makes logos pop on black */
+            transition: transform 0.3s ease;
+        }
+
+        .team-card span { 
+            margin-top: 10px;
+            font-size: 0.8rem; 
+            font-weight: bold; 
+            color: #888;
+            letter-spacing: 1px;
+        }
+        
+        /* Hover Effect */
+        .team-card:hover { 
+            background: rgba(255, 255, 255, 0.05);
+            border-color: #D50A0A;
+            transform: scale(1.1);
+        }
+        .team-card:hover img { transform: rotate(5deg); }
+        
+        /* Elimination: Spin and vanish */
+        .eliminated { 
+            opacity: 0; 
+            pointer-events: none; 
+            transform: scale(0) rotate(-180deg); 
+        }
+
+        /* Meatloaf Reset Button */
+        button {
+            padding: 12px 25px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            background: #222;
+            color: white;
+            border: 2px solid #D50A0A;
+            border-radius: 50px;
+            transition: 0.3s;
+            margin-bottom: 20px;
+        }
+        button:hover {
+            background: #D50A0A;
+            box-shadow: 0 0 20px rgba(213, 10, 10, 0.8);
+        }
+    </style>
+</head>
+<body>
+
+    <h1>MeatloafRips</h1>
+    
+    <button onclick="location.reload()">Reset The Board</button>
+
+    <div class="grid" id="teamGrid"></div>
+
+    <script>
+        const teams = [
+            { name: "Cardinals", abbr: "ari" }, { name: "Falcons", abbr: "atl" },
+            { name: "Ravens", abbr: "bal" }, { name: "Bills", abbr: "buf" },
+            { name: "Panthers", abbr: "car" }, { name: "Bears", abbr: "chi" },
+            { name: "Bengals", abbr: "cin" }, { name: "Browns", abbr: "cle" },
+            { name: "Cowboys", abbr: "dal" }, { name: "Broncos", abbr: "den" },
+            { name: "Lions", abbr: "det" }, { name: "Packers", abbr: "gb" },
+            { name: "Texans", abbr: "hou" }, { name: "Colts", abbr: "ind" },
+            { name: "Jaguars", abbr: "jax" }, { name: "Chiefs", abbr: "kc" },
+            { name: "Raiders", abbr: "lv" }, { name: "Chargers", abbr: "lac" },
+            { name: "Rams", abbr: "lar" }, { name: "Dolphins", abbr: "mia" },
+            { name: "Vikings", abbr: "min" }, { name: "Patriots", abbr: "ne" },
+            { name: "Saints", abbr: "no" }, { name: "Giants", abbr: "nyg" },
+            { name: "Jets", abbr: "nyj" }, { name: "Eagles", abbr: "phi" },
+            { name: "Steelers", abbr: "pit" }, { name: "49ers", abbr: "sf" },
+            { name: "Seahawks", abbr: "sea" }, { name: "Buccaneers", abbr: "tb" },
+            { name: "Titans", abbr: "ten" }, { name: "Commanders", abbr: "wsh" }
+        ];
+
+        const grid = document.getElementById('teamGrid');
+
+        teams.forEach(team => {
+            const card = document.createElement('div');
+            card.className = 'team-card';
+            
+            // High-res logo source
+            const logoUrl = `https://a.espncdn.com/i/teamlogos/nfl/500/${team.abbr}.png`;
+            
+            card.innerHTML = `
+                <img src="${logoUrl}" alt="${team.name}">
+                <span>${team.name.toUpperCase()}</span>
+            `;
+            
+            card.onclick = function() {
+                this.classList.add('eliminated');
+            };
+
+            grid.appendChild(card);
+        });
+    </script>
+</body>
+</html>
